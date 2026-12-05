@@ -30,11 +30,16 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;margin:0;color:#fff;letter-s
 .hero-t{grid-area:t;align-self:end;display:flex;flex-direction:column;gap:22px}.hero-i{grid-area:i}.hero-r{grid-area:r;align-self:start;display:flex;flex-direction:column;gap:24px}
 @media (max-width:760px){.hero{grid-template-areas:"t i" "r r";grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px 14px;align-items:end}.hero-i img{aspect-ratio:3/4.3}.nav .lk{display:none}.tag{font-size:12px!important;padding:6px 12px!important}}
 details{border-bottom:1px solid #2C2134;padding:22px 0}
+.car{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start;width:100%}
+.swipe{display:none;font-size:14px;color:#C79BF2;font-weight:600}
+.nav .sm{display:none}
+@media (max-width:760px){.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 18px 14px;margin:0 -18px;width:auto;box-sizing:border-box;text-align:left}.car>*{flex:0 0 80%;scroll-snap-align:center}.car img{height:440px!important;object-fit:contain;background:#120C16}.swipe{display:block}.nav-in{flex-wrap:nowrap!important;padding:10px 16px!important}.nav nav{gap:0!important}.nav .btn{min-height:40px!important;padding:0 16px!important;font-size:14px!important}.nav .lg{display:none}.nav .sm{display:inline}}
 summary{cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:18px;color:#fff}
 </style>
 
 <style>html{scroll-behavior:smooth}[id]{scroll-margin-top:84px}[hidden]{display:none!important}
-@media (max-width:600px){h2{font-size:30px!important;line-height:1.15!important}section{padding-top:56px!important;padding-bottom:56px!important;padding-left:18px!important;padding-right:18px!important}blockquote{font-size:18px!important;padding:22px!important}.btn{font-size:16px!important;padding:0 22px!important}}</style>
+@media (max-width:600px){h2{font-size:30px!important;line-height:1.15!important}section{padding-top:56px!important;padding-bottom:56px!important;padding-left:18px!important;padding-right:18px!important}blockquote{font-size:18px!important;padding:22px!important}.btn{font-size:16px!important;padding:0 22px!important}}
+img{height:auto}</style>
 </head>
 <body>
 
@@ -42,14 +47,14 @@ summary{cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:70
 
 <!-- Menu fixo -->
 <header class="nav" style="position: sticky; top: 0; z-index: 20; background: rgba(14,10,18,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #2C2134">
-<div style="max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between">
+<div class="nav-in" style="max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between">
 <div style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #fff; font-size: 17px">Dra. Tábata Guimarães</span><span style="font-size: 12px; color: #C79BF2; font-weight: 600">Fisioterapeuta</span></div>
 <nav style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center">
 <a class="lk" href="#depoimentos">Depoimentos</a>
 <a class="lk" href="#pra-quem">Pra quem é</a>
 <a class="lk" href="#como-funciona">Como funciona</a>
 <a class="lk" href="#duvidas">Dúvidas</a>
-<a class="btn" href="#aplicacao" style="min-height: 44px; padding: 0 22px; font-size: 15px; box-shadow: none">Fazer minha aplicação</a>
+<a class="btn" href="#aplicacao" style="min-height: 44px; padding: 0 22px; font-size: 15px; box-shadow: none"><span class="lg">Fazer minha aplicação</span><span class="sm">Aplicar</span></a>
 </nav>
 </div>
 </header>
@@ -62,7 +67,7 @@ summary{cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:70
 <h1 style="font-size: clamp(27px, 5.4vw, 60px); line-height: 1.05">Pare de tentar sozinha. Tenha a Dra. Tábata <span style="color: #C79BF2">cuidando do seu caso</span> por 3 meses.</h1>
 </div>
 <div class="hero-i">
-<img src="img/dra-tabata.jpg" alt="Dra. Tábata Guimarães" style="width: 100%; height: auto; max-height: 620px; object-fit: cover; object-position: top; border-radius: clamp(16px, 3vw, 28px); display: block; border: 1px solid #2C2134">
+<img src="img/dra-tabata.jpg" width="1000" height="1500" alt="Dra. Tábata Guimarães" style="width: 100%; height: auto; max-height: 620px; object-fit: cover; object-position: top; border-radius: clamp(16px, 3vw, 28px); display: block; border: 1px solid #2C2134">
 <div style="margin-top: 10px; text-align: center; line-height: 1.35"><div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: #fff; font-size: clamp(13px, 1.8vw, 17px)">Dra. Tábata Guimarães</div><div style="color: #E4CCFA; font-size: clamp(11px, 1.5vw, 14px)">Fisioterapeuta especialista em recuperação pós-cesárea</div></div>
 </div>
 <div class="hero-r">
@@ -98,13 +103,14 @@ summary{cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:70
 <h2 style="font-size: 44px; line-height: 1.1">Mães do Brasil e do mundo inteiro já foram acompanhadas de perto pela Dra. Tábata</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.6">Paraguai, Estados Unidos, Alemanha, Itália, Inglaterra, França… São mães em mais de 16 países fora do Brasil. Não importa onde você esteja: o acompanhamento acontece pelo WhatsApp, com uma videochamada por mês.</p>
 </div>
-<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="img/paraguai.jpg" alt="Videochamada da Dra. Tábata com uma mãe do Paraguai" style="width: 100%; height: auto; border-radius: 18px; display: block"><figcaption style="color: #E4CCFA; font-weight: 600; font-size: 15px">Paraguai</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="img/chicago.jpg" alt="Videochamada da Dra. Tábata com uma mãe de Chicago" style="width: 100%; height: auto; border-radius: 18px; display: block"><figcaption style="color: #E4CCFA; font-weight: 600; font-size: 15px">Chicago, EUA</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="img/alemanha.jpg" alt="Videochamada da Dra. Tábata com uma mãe da Alemanha e seu bebê" style="width: 100%; height: auto; border-radius: 18px; display: block"><figcaption style="color: #E4CCFA; font-weight: 600; font-size: 15px">Alemanha</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="img/italia.jpg" alt="Videochamada da Dra. Tábata com uma mãe da Itália" style="width: 100%; height: auto; border-radius: 18px; display: block"><figcaption style="color: #E4CCFA; font-weight: 600; font-size: 15px">Itália</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="img/inglaterra.jpg" alt="Análise individual por videochamada com uma mãe da Inglaterra" style="width: 100%; height: auto; border-radius: 18px; display: block"><figcaption style="color: #E4CCFA; font-weight: 600; font-size: 15px">Inglaterra</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="img/franca.jpg" alt="Análise por videochamada com uma mãe da França" style="width: 100%; height: auto; border-radius: 18px; display: block"><figcaption style="color: #E4CCFA; font-weight: 600; font-size: 15px">França</figcaption></figure>
+<div class="swipe">Arraste para o lado para ver mais →</div>
+<div class="car">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="img/paraguai.jpg" width="786" height="1280" loading="lazy" decoding="async" alt="Videochamada da Dra. Tábata com uma mãe do Paraguai" style="width: 100%; height: auto; border-radius: 18px; display: block"><figcaption style="color: #E4CCFA; font-weight: 600; font-size: 15px">Paraguai</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="img/chicago.jpg" width="754" height="1280" loading="lazy" decoding="async" alt="Videochamada da Dra. Tábata com uma mãe de Chicago" style="width: 100%; height: auto; border-radius: 18px; display: block"><figcaption style="color: #E4CCFA; font-weight: 600; font-size: 15px">Chicago, EUA</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="img/alemanha.jpg" width="782" height="1280" loading="lazy" decoding="async" alt="Videochamada da Dra. Tábata com uma mãe da Alemanha e seu bebê" style="width: 100%; height: auto; border-radius: 18px; display: block"><figcaption style="color: #E4CCFA; font-weight: 600; font-size: 15px">Alemanha</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="img/italia.jpg" width="589" height="1280" loading="lazy" decoding="async" alt="Videochamada da Dra. Tábata com uma mãe da Itália" style="width: 100%; height: auto; border-radius: 18px; display: block"><figcaption style="color: #E4CCFA; font-weight: 600; font-size: 15px">Itália</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="img/inglaterra.jpg" width="820" height="1133" loading="lazy" decoding="async" alt="Análise individual por videochamada com uma mãe da Inglaterra" style="width: 100%; height: auto; border-radius: 18px; display: block"><figcaption style="color: #E4CCFA; font-weight: 600; font-size: 15px">Inglaterra</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="img/franca.jpg" width="820" height="1219" loading="lazy" decoding="async" alt="Análise por videochamada com uma mãe da França" style="width: 100%; height: auto; border-radius: 18px; display: block"><figcaption style="color: #E4CCFA; font-weight: 600; font-size: 15px">França</figcaption></figure>
 </div>
 </div>
 </section>
@@ -116,18 +122,20 @@ summary{cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:70
 <div style="font-size: 14px; font-weight: 700; color: #C79BF2; text-transform: uppercase; letter-spacing: 0.1em">Resultados reais</div>
 <h2 style="font-size: 44px; line-height: 1.1">Cicatrizes que voltaram a ficar lisas, fechadas e discretas</h2>
 </div>
-<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; background: #18111E; border: 1px solid #2C2134; border-radius: 20px; padding: 12px 12px 18px"><img src="img/resultado-5.jpg" alt="Cicatriz de cesárea inflamada antes e 24 dias depois" style="width: 100%; height: auto; border-radius: 12px; display: block"><figcaption style="font-size: 15px; line-height: 1.5; padding: 0 6px">Cicatriz inflamada, com bolinhas ao redor, que ficou mais lisa e discreta em 24 dias.</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; background: #18111E; border: 1px solid #2C2134; border-radius: 20px; padding: 12px 12px 18px"><img src="img/resultado-4.jpg" alt="Cicatriz de cesárea antes e depois de dois meses" style="width: 100%; height: auto; border-radius: 12px; display: block"><figcaption style="font-size: 15px; line-height: 1.5; padding: 0 6px">Cicatriz que tinha tudo para ficar hipertrófica. Agindo rápido, foi revertida em dois meses.</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; background: #18111E; border: 1px solid #2C2134; border-radius: 20px; padding: 12px 12px 18px"><img src="img/resultado-3.jpg" alt="Cicatriz de cesárea com pontos antes e depois de 1 mês" style="width: 100%; height: auto; border-radius: 12px; display: block"><figcaption style="font-size: 15px; line-height: 1.5; padding: 0 6px">Cicatriz ainda com pontos e irregular que, em 1 mês, ficou plana e discreta.</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; background: #18111E; border: 1px solid #2C2134; border-radius: 20px; padding: 12px 12px 18px"><img src="img/resultado-2.jpg" alt="Cicatriz de cesárea arroxeada antes e depois de 40 dias" style="width: 100%; height: auto; border-radius: 12px; display: block"><figcaption style="font-size: 15px; line-height: 1.5; padding: 0 6px">Cicatriz arroxeada e com um ponto aberto que ficou clara e fechada depois de 40 dias.</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; background: #18111E; border: 1px solid #2C2134; border-radius: 20px; padding: 12px 12px 18px"><img src="img/resultado-1.jpg" alt="Evolução de uma cicatriz de cesárea em três etapas" style="width: 100%; height: auto; border-radius: 12px; display: block"><figcaption style="font-size: 15px; line-height: 1.5; padding: 0 6px">Evolução em três etapas: de uma cicatriz inflamada e com bolinhas até uma cicatriz fina e lisa.</figcaption></figure>
+<div class="swipe">Arraste para o lado para ver mais →</div>
+<div class="car">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; background: #18111E; border: 1px solid #2C2134; border-radius: 20px; padding: 12px 12px 18px"><img src="img/resultado-5.jpg" width="820" height="757" loading="lazy" decoding="async" alt="Cicatriz de cesárea inflamada antes e 24 dias depois" style="width: 100%; height: auto; border-radius: 12px; display: block"><figcaption style="font-size: 15px; line-height: 1.5; padding: 0 6px">Cicatriz inflamada, com bolinhas ao redor, que ficou mais lisa e discreta em 24 dias.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; background: #18111E; border: 1px solid #2C2134; border-radius: 20px; padding: 12px 12px 18px"><img src="img/resultado-4.jpg" width="820" height="1053" loading="lazy" decoding="async" alt="Cicatriz de cesárea antes e depois de dois meses" style="width: 100%; height: auto; border-radius: 12px; display: block"><figcaption style="font-size: 15px; line-height: 1.5; padding: 0 6px">Cicatriz que tinha tudo para ficar hipertrófica. Agindo rápido, foi revertida em dois meses.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; background: #18111E; border: 1px solid #2C2134; border-radius: 20px; padding: 12px 12px 18px"><img src="img/resultado-3.jpg" width="820" height="972" loading="lazy" decoding="async" alt="Cicatriz de cesárea com pontos antes e depois de 1 mês" style="width: 100%; height: auto; border-radius: 12px; display: block"><figcaption style="font-size: 15px; line-height: 1.5; padding: 0 6px">Cicatriz ainda com pontos e irregular que, em 1 mês, ficou plana e discreta.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; background: #18111E; border: 1px solid #2C2134; border-radius: 20px; padding: 12px 12px 18px"><img src="img/resultado-2.jpg" width="820" height="1040" loading="lazy" decoding="async" alt="Cicatriz de cesárea arroxeada antes e depois de 40 dias" style="width: 100%; height: auto; border-radius: 12px; display: block"><figcaption style="font-size: 15px; line-height: 1.5; padding: 0 6px">Cicatriz arroxeada e com um ponto aberto que ficou clara e fechada depois de 40 dias.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; background: #18111E; border: 1px solid #2C2134; border-radius: 20px; padding: 12px 12px 18px"><img src="img/resultado-1.jpg" width="820" height="919" loading="lazy" decoding="async" alt="Evolução de uma cicatriz de cesárea em três etapas" style="width: 100%; height: auto; border-radius: 12px; display: block"><figcaption style="font-size: 15px; line-height: 1.5; padding: 0 6px">Evolução em três etapas: de uma cicatriz inflamada e com bolinhas até uma cicatriz fina e lisa.</figcaption></figure>
 </div>
 <h3 style="font-size: 30px; margin-top: 16px">O que as mães dizem</h3>
-<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: start">
-<img src="img/depoimento-1.jpg" alt="Mensagem de uma mãe dos Estados Unidos agradecendo à Dra. Tábata pela consultoria" style="width: 100%; height: auto; border-radius: 18px; display: block">
-<img src="img/depoimento-2.jpg" alt="Mensagem de uma mãe agradecendo à Dra. Tábata pela conversa e pelo suporte" style="width: 100%; height: auto; border-radius: 18px; display: block">
-<img src="img/depoimento-3.jpg" alt="Depoimento de uma mãe com bebê de 6 dias e a cicatriz fechada depois de 1 mês" style="width: 100%; height: auto; border-radius: 18px; display: block">
+<div class="swipe">Arraste para o lado para ver mais →</div>
+<div class="car">
+<img src="img/depoimento-1.jpg" width="820" height="974" loading="lazy" decoding="async" alt="Mensagem de uma mãe dos Estados Unidos agradecendo à Dra. Tábata pela consultoria" style="width: 100%; height: auto; border-radius: 18px; display: block">
+<img src="img/depoimento-2.jpg" width="820" height="1180" loading="lazy" decoding="async" alt="Mensagem de uma mãe agradecendo à Dra. Tábata pela conversa e pelo suporte" style="width: 100%; height: auto; border-radius: 18px; display: block">
+<img src="img/depoimento-3.jpg" width="820" height="1257" loading="lazy" decoding="async" alt="Depoimento de uma mãe com bebê de 6 dias e a cicatriz fechada depois de 1 mês" style="width: 100%; height: auto; border-radius: 18px; display: block">
 </div>
 <div style="font-size: 14px; color: #A898B4">Os resultados variam de pessoa para pessoa.</div>
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: center">
@@ -273,7 +281,12 @@ summary{cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:70
 <div style="font-size: 18px; color: #E4CCFA">ou R$ 797,00 à vista</div>
 </div>
 <a class="btn" href="#aplicacao" style="width: 100%; box-sizing: border-box">Quero fazer minha aplicação</a>
-<div style="font-size: 14px; color: #A898B4">A aplicação leva 2 minutos · 7 dias de garantia</div>
+<div style="display: flex; gap: 14px; align-items: center; text-align: left; border: 1px solid #4A3360; border-radius: 16px; padding: 14px 18px; width: 100%; box-sizing: border-box"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C79BF2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg><div style="font-size: 15px; line-height: 1.45; color: #E9E1EF"><strong style="color: #fff">7 dias de garantia.</strong> Se não for para você, é só pedir e você recebe 100% do valor de volta.</div></div>
+<div style="font-size: 14px; color: #A898B4">A aplicação leva 2 minutos</div>
+</div>
+<div style="max-width: 660px; margin: 24px auto 0; background: #18111E; border: 1px solid #2C2134; border-radius: 24px; padding: 26px 30px; display: flex; flex-direction: column; gap: 8px; text-align: center">
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #fff; font-size: 20px">Já é aluna do Cesárea Sem Limitações?</div>
+<p style="margin: 0; line-height: 1.6">Você tem <strong style="color: #E4CCFA">prioridade nas 10 vagas do mês</strong>. É só fazer a sua aplicação e marcar que já é aluna.</p>
 </div>
 </section>
 
@@ -306,6 +319,12 @@ summary{cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:70
 <option value="A bolsinha acima da cicatriz">A bolsinha acima da cicatriz</option>
 <option value="A barriga / diástase">A barriga / diástase</option>
 <option value="Um pouco de tudo">Um pouco de tudo</option>
+</select></div>
+<div class="fld"><label for="ap-aluna">Você já é aluna do Cesárea Sem Limitações?</label>
+<select id="ap-aluna">
+<option value="">Selecione</option>
+<option value="Sim">Sim</option>
+<option value="Não">Não</option>
 </select></div>
 <div class="fld"><label for="ap-caso">Conte um pouco do seu caso</label><textarea id="ap-caso" rows="4"></textarea></div>
 <div id="ap-erro" role="alert" hidden style="background: #3A1E24; color: #F7C6CE; border-radius: 12px; padding: 12px 16px; font-size: 15px">Preencha os campos com * para enviar a sua aplicação.</div>
@@ -349,6 +368,21 @@ summary{cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:70
 </div>
 </section>
 
+<!-- Quando procurar o médico -->
+<section style="padding: 72px 24px 0">
+<div style="max-width: 800px; margin: 0 auto; background: #18111E; border: 1px solid #4A3360; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 14px; align-items: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C79BF2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5"></path><path d="M12 16h.01"></path></svg><h2 style="font-size: 28px; line-height: 1.2">Antes de tudo: quando procurar o seu médico</h2></div>
+<p style="margin: 0; line-height: 1.65">O Acompanhamento Personalizado cuida da sua recuperação, mas alguns sinais precisam ser avaliados pelo médico primeiro. Procure o seu obstetra ou um pronto-atendimento se você tiver:</p>
+<ul class="no" style="color: #E9E1EF">
+<li>Febre</li>
+<li>Secreção saindo da cicatriz, principalmente com pus ou mau cheiro</li>
+<li>Ponto aberto com vermelhidão, calor ou inchaço que aumentam</li>
+<li>Dor forte que piora em vez de melhorar</li>
+</ul>
+<p style="margin: 0; line-height: 1.65">Depois que o médico liberar, a Dra. Tábata segue com você na recuperação.</p>
+</div>
+</section>
+
 <!-- Dúvidas -->
 <section id="duvidas" style="padding: 88px 24px">
 <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px">
@@ -382,12 +416,15 @@ summary{cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:70
   f.addEventListener('input',function(){err.hidden=true;});
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var nome=v('ap-nome'),whats=v('ap-whats'),local=v('ap-local'),tempo=v('ap-tempo'),queixa=v('ap-queixa'),caso=v('ap-caso');
+    var nome=v('ap-nome'),whats=v('ap-whats'),local=v('ap-local'),tempo=v('ap-tempo'),queixa=v('ap-queixa'),caso=v('ap-caso'),aluna=v('ap-aluna');
     if(!nome||!whats||!tempo||!queixa){err.hidden=false;return;}
-    var msg='Olá, Dra. Tábata! Quero aplicar para o Acompanhamento Personalizado.\n\nNome: '+nome+'\nWhatsApp: '+whats+'\nOnde moro: '+(local||'-')+'\nTempo da cesárea: '+tempo+'\nO que mais me incomoda: '+queixa+'\nMeu caso: '+(caso||'-');
+    var msg='Olá, Dra. Tábata! Quero aplicar para o Acompanhamento Personalizado.\n\nNome: '+nome+'\nWhatsApp: '+whats+'\nOnde moro: '+(local||'-')+'\nTempo da cesárea: '+tempo+'\nO que mais me incomoda: '+queixa+'\nAluna do Cesárea Sem Limitações: '+(aluna||'-')+'\nMeu caso: '+(caso||'-');
     window.open('https://wa.me/5592991401415?text='+encodeURIComponent(msg),'_blank');
     f.hidden=true; ok.hidden=false; ok.scrollIntoView({behavior:'smooth',block:'center'});
   });
+  var q=new URLSearchParams(location.search),keep=[];
+  q.forEach(function(val,key){if(/^(utm_|src$|sck$|xcod$|fbclid$|gclid$)/.test(key))keep.push(encodeURIComponent(key)+'='+encodeURIComponent(val));});
+  if(keep.length){document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+keep.join('&');});}
 })();
 </script>
 </body>
