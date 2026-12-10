@@ -319,7 +319,7 @@ img{height:auto}</style>
 <div class="fld"><label for="ap-caso">Conte um pouco do seu caso</label><textarea id="ap-caso" rows="4"></textarea></div>
 <div id="ap-erro" role="alert" hidden style="background: #3A1E24; color: #F7C6CE; border-radius: 12px; padding: 12px 16px; font-size: 15px">Preencha os campos com * para enviar a sua aplicação.</div>
 <button type="submit" class="btn" style="width: 100%; box-sizing: border-box">Enviar minha aplicação</button>
-<div style="font-size: 14px; color: #A898B4; text-align: center">Em seguida, você vai para o pagamento seguro da Hotmart para garantir a sua vaga.</div>
+<div style="font-size: 14px; color: #A898B4; text-align: center">Suas respostas vão para o WhatsApp da Dra. Tábata e você segue para o pagamento seguro da Hotmart.</div>
 </div>
 </form>
 <div id="ap-ok" hidden style="background: linear-gradient(160deg, #2A1838, #18111E); border: 1px solid #6B4590; border-radius: 28px; padding: 40px 36px; display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center">
@@ -418,6 +418,8 @@ img{height:auto}</style>
     e.preventDefault();
     var nome=v('ap-nome'),whats=v('ap-whats'),local=v('ap-local'),tempo=v('ap-tempo'),queixa=v('ap-queixa'),caso=v('ap-caso'),aluna=v('ap-aluna');
     if(!nome||!whats||!tempo||!queixa){err.hidden=false;return;}
+    var msg='Olá, Dra. Tábata! Fiz a aplicação para o Acompanhamento Personalizado e estou indo para o pagamento.\n\nNome: '+nome+'\nWhatsApp: '+whats+'\nOnde moro: '+(local||'-')+'\nTempo da cesárea: '+tempo+'\nO que mais me incomoda: '+queixa+'\nAluna do Cesárea Sem Limitações: '+(aluna||'-')+'\nMeu caso: '+(caso||'-');
+    window.open('https://wa.me/5592991401415?text='+encodeURIComponent(msg),'_blank');
     var go=document.querySelector('#ap-ok a[href*="pay.hotmart.com"]').href;
     window.location.href=go;
   });
