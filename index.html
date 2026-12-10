@@ -319,7 +319,7 @@ img{height:auto}</style>
 <div class="fld"><label for="ap-caso">Conte um pouco do seu caso</label><textarea id="ap-caso" rows="4"></textarea></div>
 <div id="ap-erro" role="alert" hidden style="background: #3A1E24; color: #F7C6CE; border-radius: 12px; padding: 12px 16px; font-size: 15px">Preencha os campos com * para enviar a sua aplicação.</div>
 <button type="submit" class="btn" style="width: 100%; box-sizing: border-box">Enviar minha aplicação</button>
-<div style="font-size: 14px; color: #A898B4; text-align: center">Suas respostas são enviadas para o WhatsApp da equipe da Dra. Tábata.</div>
+<div style="font-size: 14px; color: #A898B4; text-align: center">Em seguida, você vai para o pagamento seguro da Hotmart para garantir a sua vaga.</div>
 </div>
 </form>
 <div id="ap-ok" hidden style="background: linear-gradient(160deg, #2A1838, #18111E); border: 1px solid #6B4590; border-radius: 28px; padding: 40px 36px; display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center">
@@ -377,7 +377,7 @@ img{height:auto}</style>
 <section id="duvidas" style="padding: 88px 24px">
 <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-size: 44px; line-height: 1.1; text-align: center; margin-bottom: 20px">Dúvidas frequentes</h2>
-<details><summary>Como funciona a aplicação?</summary><p style="margin: 12px 0 0; line-height: 1.65">Você responde algumas perguntas rápidas sobre o seu caso, envia pelo WhatsApp e, em seguida, garante a sua vaga pelo pagamento seguro da Hotmart.</p></details>
+<details><summary>Como funciona a aplicação?</summary><p style="margin: 12px 0 0; line-height: 1.65">Você responde algumas perguntas rápidas sobre o seu caso e, em seguida, é levada direto para o pagamento seguro da Hotmart para garantir a sua vaga.</p></details>
 <details><summary>Como funciona o contato com a Dra. Tábata?</summary><p style="margin: 12px 0 0; line-height: 1.65">Durante os 3 meses, você fala diretamente com a Dra. pelo WhatsApp, a qualquer momento, sempre que surgir uma dúvida ou algo mudar no seu corpo.</p></details>
 <details><summary>Como são as videochamadas?</summary><p style="margin: 12px 0 0; line-height: 1.65">São 3 videochamadas particulares com a Dra. pelo Google Meet, uma por mês, ao longo dos 3 meses de acompanhamento. Entre uma videochamada e outra, você fala com a Dra. pelo WhatsApp.</p></details>
 <details><summary>Minha cesárea foi há muito tempo. Serve para mim?</summary><p style="margin: 12px 0 0; line-height: 1.65">Sim. A avaliação mostra como está a sua cicatriz e a sua barriga hoje, e o plano é montado a partir disso, seja qual for o tempo da sua cesárea.</p></details>
@@ -418,9 +418,8 @@ img{height:auto}</style>
     e.preventDefault();
     var nome=v('ap-nome'),whats=v('ap-whats'),local=v('ap-local'),tempo=v('ap-tempo'),queixa=v('ap-queixa'),caso=v('ap-caso'),aluna=v('ap-aluna');
     if(!nome||!whats||!tempo||!queixa){err.hidden=false;return;}
-    var msg='Olá, Dra. Tábata! Quero aplicar para o Acompanhamento Personalizado.\n\nNome: '+nome+'\nWhatsApp: '+whats+'\nOnde moro: '+(local||'-')+'\nTempo da cesárea: '+tempo+'\nO que mais me incomoda: '+queixa+'\nAluna do Cesárea Sem Limitações: '+(aluna||'-')+'\nMeu caso: '+(caso||'-');
-    window.open('https://wa.me/5592991401415?text='+encodeURIComponent(msg),'_blank');
-    f.hidden=true; ok.hidden=false; ok.scrollIntoView({behavior:'smooth',block:'center'});
+    var go=document.querySelector('#ap-ok a[href*="pay.hotmart.com"]').href;
+    window.location.href=go;
   });
   var q=new URLSearchParams(location.search),keep=[];
   q.forEach(function(val,key){if(/^(utm_|src$|sck$|xcod$|fbclid$|gclid$)/.test(key))keep.push(encodeURIComponent(key)+'='+encodeURIComponent(val));});
