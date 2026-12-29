@@ -10,6 +10,24 @@
   gtag('js', new Date());
 </script>
 <!-- End Google Tag Manager -->
+<!-- Google Ads (AW-643008836) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-643008836"></script>
+<script>
+  gtag('set', 'linker', { domains: ['pay.hotmart.com'] });
+  gtag('config', 'AW-643008836');
+  // Leva o identificador do clique no anúncio até o checkout da Hotmart
+  document.addEventListener('DOMContentLoaded', function () {
+    var atual = new URLSearchParams(location.search);
+    document.querySelectorAll('a[href^="https://pay.hotmart.com/"]').forEach(function (a) {
+      var u = new URL(a.href);
+      ['gclid', 'gbraid', 'wbraid'].forEach(function (k) {
+        if (atual.get(k)) u.searchParams.set(k, atual.get(k));
+      });
+      a.href = u.toString();
+    });
+  });
+</script>
+<!-- End Google Ads -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Método Cesárea Sem Limitações · Fisio Tabata Guimarães</title>
 <meta name="description" content="Recupere-se da cesárea com direcionamento: passo a passo com a fisioterapeuta Tabata Guimarães, avaliação individual pelo WhatsApp e 20 dias de acompanhamento. Mais de 10 mil mães ajudadas.">
